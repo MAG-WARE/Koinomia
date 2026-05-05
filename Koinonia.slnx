@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Koinonia.API/Koinonia.API.csproj" />
+    <Project Path="src/Koinonia.Application/Koinonia.Application.csproj" />
+    <Project Path="src/Koinonia.Domain/Koinonia.Domain.csproj" />
+    <Project Path="src/Koinonia.Infrastructure/Koinonia.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Koinonia.Tests/Koinonia.Tests.csproj" />
+  </Folder>
+</Solution>
