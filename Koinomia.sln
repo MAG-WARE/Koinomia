@@ -1,0 +1,59 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Koinonia.Tests", "tests\Koinonia.Tests\Koinonia.Tests.csproj", "{27370EDB-C78C-04BE-B547-D106F06A9A44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Koinonia.Domain", "src\Koinonia.Domain\Koinonia.Domain.csproj", "{F03503C3-0A44-FA01-D140-9A43697B879A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Koinonia.API", "src\Koinonia.API\Koinonia.API.csproj", "{50D68200-7CDF-9D1B-C15C-5CE1C8E9CD28}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Koinonia.Application", "src\Koinonia.Application\Koinonia.Application.csproj", "{9216996B-0881-A8E4-03D1-9AD443D03B95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Koinonia.Infrastructure", "src\Koinonia.Infrastructure\Koinonia.Infrastructure.csproj", "{1D2558A5-A497-6B82-352C-4654CC88A9C9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27370EDB-C78C-04BE-B547-D106F06A9A44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27370EDB-C78C-04BE-B547-D106F06A9A44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27370EDB-C78C-04BE-B547-D106F06A9A44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27370EDB-C78C-04BE-B547-D106F06A9A44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F03503C3-0A44-FA01-D140-9A43697B879A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F03503C3-0A44-FA01-D140-9A43697B879A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F03503C3-0A44-FA01-D140-9A43697B879A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F03503C3-0A44-FA01-D140-9A43697B879A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{50D68200-7CDF-9D1B-C15C-5CE1C8E9CD28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50D68200-7CDF-9D1B-C15C-5CE1C8E9CD28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50D68200-7CDF-9D1B-C15C-5CE1C8E9CD28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50D68200-7CDF-9D1B-C15C-5CE1C8E9CD28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9216996B-0881-A8E4-03D1-9AD443D03B95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9216996B-0881-A8E4-03D1-9AD443D03B95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9216996B-0881-A8E4-03D1-9AD443D03B95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9216996B-0881-A8E4-03D1-9AD443D03B95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D2558A5-A497-6B82-352C-4654CC88A9C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D2558A5-A497-6B82-352C-4654CC88A9C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D2558A5-A497-6B82-352C-4654CC88A9C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D2558A5-A497-6B82-352C-4654CC88A9C9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{27370EDB-C78C-04BE-B547-D106F06A9A44} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{F03503C3-0A44-FA01-D140-9A43697B879A} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{50D68200-7CDF-9D1B-C15C-5CE1C8E9CD28} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{9216996B-0881-A8E4-03D1-9AD443D03B95} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{1D2558A5-A497-6B82-352C-4654CC88A9C9} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {79EF5BA4-D07F-4F85-839C-43D14889A4B2}
+	EndGlobalSection
+EndGlobal

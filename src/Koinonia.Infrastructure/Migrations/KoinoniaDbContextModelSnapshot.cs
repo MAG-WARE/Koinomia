@@ -22,6 +22,92 @@ namespace Koinonia.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Koinonia.Domain.Entities.Anotacao", b =>
+                {
+                    b.Property<Guid>("AnotacaoID")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("AutorID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Capitulo")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("DataAtualizacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("GrupoID")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LivroId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Publica")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("Versiculo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("VersiculoTexto")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.HasKey("AnotacaoID");
+
+                    b.HasIndex("AutorID");
+
+                    b.HasIndex("GrupoID");
+
+                    b.HasIndex("LivroId", "Capitulo", "Versiculo");
+
+                    b.ToTable("Anotacoes");
+                });
+
+            modelBuilder.Entity("Koinonia.Domain.Entities.AnotacaoReacao", b =>
+                {
+                    b.Property<int>("AnotacaoReacaoID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("AnotacaoReacaoID"));
+
+                    b.Property<Guid>("AnotacaoID")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<int>("PessoaID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("integer");
+
+                    b.HasKey("AnotacaoReacaoID");
+
+                    b.HasIndex("PessoaID");
+
+                    b.HasIndex("AnotacaoID", "PessoaID", "Tipo")
+                        .IsUnique();
+
+                    b.ToTable("AnotacaoReacoes");
+                });
+
             modelBuilder.Entity("Koinonia.Domain.Entities.Convite", b =>
                 {
                     b.Property<int>("ConviteID")
@@ -290,6 +376,43 @@ namespace Koinonia.Infrastructure.Migrations
                     b.ToTable("RefreshTokens");
                 });
 
+            modelBuilder.Entity("Koinonia.Domain.Entities.Anotacao", b =>
+                {
+                    b.HasOne("Koinonia.Domain.Entities.Pessoa", "Autor")
+                        .WithMany()
+                        .HasForeignKey("AutorID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Koinonia.Domain.Entities.Grupo", "Grupo")
+                        .WithMany()
+                        .HasForeignKey("GrupoID")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Autor");
+
+                    b.Navigation("Grupo");
+                });
+
+            modelBuilder.Entity("Koinonia.Domain.Entities.AnotacaoReacao", b =>
+                {
+                    b.HasOne("Koinonia.Domain.Entities.Anotacao", "Anotacao")
+                        .WithMany("Reacoes")
+                        .HasForeignKey("AnotacaoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Koinonia.Domain.Entities.Pessoa", "Pessoa")
+                        .WithMany()
+                        .HasForeignKey("PessoaID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Anotacao");
+
+                    b.Navigation("Pessoa");
+                });
+
             modelBuilder.Entity("Koinonia.Domain.Entities.Convite", b =>
                 {
                     b.HasOne("Koinonia.Domain.Entities.Pessoa", "ConvidadoPor")
@@ -378,6 +501,11 @@ namespace Koinonia.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Pessoa");
+                });
+
+            modelBuilder.Entity("Koinonia.Domain.Entities.Anotacao", b =>
+                {
+                    b.Navigation("Reacoes");
                 });
 
             modelBuilder.Entity("Koinonia.Domain.Entities.Grupo", b =>

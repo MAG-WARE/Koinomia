@@ -96,6 +96,7 @@ builder.Services.AddScoped<IGrupoTokenRepositorio, GrupoTokenRepositorio>();
 builder.Services.AddScoped<INotificacaoService, NotificacaoService>();
 builder.Services.AddScoped<INotificationDispatcher, NotificationDispatcher>();
 builder.Services.AddScoped<INotificacaoRepositorio, NotificacaoRepositorio>();
+builder.Services.AddScoped<IAnotacaoService, AnotacaoService>();
 
 // Validators (FluentValidation)
 builder.Services.AddValidatorsFromAssemblyContaining<RegistroRequestValidator>();

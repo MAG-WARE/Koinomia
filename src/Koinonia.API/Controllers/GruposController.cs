@@ -10,10 +10,12 @@ namespace Koinonia.API.Controllers;
 public class GruposController : BaseController
 {
     private readonly IGrupoService _grupoService;
+    private readonly IAnotacaoService _anotacaoService;
 
-    public GruposController(IGrupoService grupoService)
+    public GruposController(IGrupoService grupoService, IAnotacaoService anotacaoService)
     {
         _grupoService = grupoService;
+        _anotacaoService = anotacaoService;
     }
 
     /// <summary>Cria um novo grupo.</summary>
@@ -86,5 +88,14 @@ public class GruposController : BaseController
         var adminId = ObterPessoaId();
         await _grupoService.RemoverMembroAsync(adminId, grupoId, membroId);
         return NoContent();
+    }
+
+    /// <summary>Lista as anotações públicas de um grupo.</summary>
+    [HttpGet("{grupoId:guid}/anotacoes")]
+    public async Task<IActionResult> ObterAnotacoesDoGrupo(Guid grupoId)
+    {
+        var pessoaId = ObterPessoaId();
+        var anotacoes = await _anotacaoService.ObterPorGrupoAsync(pessoaId, grupoId);
+        return Ok(anotacoes);
     }
 }

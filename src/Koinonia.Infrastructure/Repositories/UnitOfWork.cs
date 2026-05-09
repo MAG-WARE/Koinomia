@@ -14,6 +14,8 @@ public class UnitOfWork : IUnitOfWork
     public IConviteRepositorio Convites { get; }
     public IGrupoTokenRepositorio GrupoTokens { get; }
     public INotificacaoRepositorio Notificacoes { get; }
+    public IAnotacaoRepositorio Anotacoes { get; }
+    public IAnotacaoReacaoRepositorio AnotacaoReacoes { get; }
 
     public UnitOfWork(KoinoniaDbContext context)
     {
@@ -25,6 +27,8 @@ public class UnitOfWork : IUnitOfWork
         Convites = new ConviteRepositorio(context);
         GrupoTokens = new GrupoTokenRepositorio(context);
         Notificacoes = new NotificacaoRepositorio(context);
+        Anotacoes = new AnotacaoRepositorio(context);
+        AnotacaoReacoes = new AnotacaoReacaoRepositorio(context);
     }
 
     public async Task<int> CommitAsync() => await _context.SaveChangesAsync();

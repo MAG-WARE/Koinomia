@@ -10,7 +10,7 @@ RUN dotnet restore "src/Koinonia.API/Koinonia.API.csproj"
 
 COPY . .
 
-RUN dotnet publish "src/Koinonia.API/Koinonia.API.csproj" -c Release -o /app/publish --no-restore
+RUN dotnet publish "src/Koinonia.API/Koinonia.API.csproj" -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app

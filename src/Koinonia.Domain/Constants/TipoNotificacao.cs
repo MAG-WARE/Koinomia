@@ -21,6 +21,5 @@ public static class TipoNotificacao
     // public const string LembreteOracao     = "LEMBRETE_ORACAO";
 
     // Bíblia
-    // public const string AnotacaoCompartilhada = "ANOTACAO_COMPARTILHADA";
-    // public const string ComentarioAnotacao    = "COMENTARIO_ANOTACAO";
+    public const string AnotacaoCompartilhada = "ANOTACAO_COMPARTILHADA";
 }
